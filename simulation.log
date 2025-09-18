@@ -9,3 +9,13 @@
 2025-07-22 16:41:46,912 - INFO - Final Grid Load: 2.3705904774487396
 2025-07-22 16:41:46,912 - INFO - Final Renewable Generation: 0
 2025-07-22 16:41:46,912 - INFO - Final Battery SOC: 0.0
+2025-09-18 14:06:28,088 - INFO - Simulation started.
+2025-09-18 14:06:28,088 - INFO - Simulation completed.
+2025-09-18 14:06:28,088 - INFO - Final Grid Load: 2.3705904774487396
+2025-09-18 14:06:28,088 - INFO - Final Renewable Generation: 0
+2025-09-18 14:06:28,088 - INFO - Final Battery SOC: 0.0
+2025-09-18 14:10:17,254 - INFO - Simulation started.
+2025-09-18 14:10:17,254 - INFO - Simulation completed.
+2025-09-18 14:10:17,254 - INFO - Final Grid Load: 2.3705904774487396
+2025-09-18 14:10:17,254 - INFO - Final Renewable Generation: 0
+2025-09-18 14:10:17,254 - INFO - Final Battery SOC: 0.0
