@@ -1,121 +1,107 @@
-# IoT Simulator for Smart Grids
+# Project Title: IoT Smart Grid Simulator
 
-## Overview
+## Objective
+This project simulates an IoT-enabled smart grid system over a 24-hour period.  
+> Example: Models interactions between solar panels, battery storage, EV chargers, and smart meters to help test energy management strategies and visualize grid performance.
 
-This project provides a Python-based simulator for modeling IoT-enabled smart grid systems over a 24-hour period. It models interactions between solar panels, battery storage, electric vehicle (EV) chargers, and smart meters. Designed for flexibility and extensibility, the simulator supports energy system design, testing, and research in renewable energy and smart grid optimization.
+---
 
-## Objectives
+## Tools & Technologies
+- **Programming Language:** Python 3.8+  
+- **Frameworks / GUI:** Tkinter (GUI wrapper), Matplotlib (plots)  
+- **Dependencies:** numpy, matplotlib, pyyaml  
+- **Simulator Modules:** `devices.py`, `simulation.py`, `plotting.py`, `main.py`  
 
-- Simulate energy generation, consumption, and storage within a smart grid.
-- Provide a modular codebase for easy updates and scalability.
-- Generate visualizations to interpret system performance.
-- Serve as a platform for testing IoT-based energy management strategies.
+---
 
-## System Architecture
+## Setup Instructions
 
-### Modules
+### 1. Clone the Repository
+bash
+git clone https://github.com/username/IoT-Simulator-for-Smart-Grids.git
+cd IoT-Simulator-for-Smart-Grids
+2. Create Virtual Environment (optional)
+bash
+Copy code
+python3 -m venv venv
+source venv/bin/activate
+3. Install Dependencies
+bash
+Copy code
+pip install -r requirements.txt
+4. Run the Tkinter GUI
+bash
+Copy code
+python3 smart_grid_gui.py
+Click Run Simulation to execute the simulation.
 
-1. **Configuration (`simulation_config.yaml`)**  
-   Defines simulation parameters, including the duration (default: 24 hours).
+A popup will appear when it finishes.
 
-2. **Device Classes (`devices.py`)**  
-   Models components such as:
+Plots are saved in the working directory.
 
-   - `SolarPanel` (6 kW capacity)
-   - `BatteryStorage` (50 kWh, 95% efficiency)
-   - `EVCharger` (7.4 kW, active 12:00–14:00)
-   - `SmartMeter`
+Simulation Details
+Components Modeled:
 
-3. **Simulation Logic (`simulation.py`)**  
-   Controls hourly simulation of loads, generation, EV charging, and battery logic.
+SolarPanel (6 kW)
 
-4. **Visualization (`plotting.py`)**  
-   Generates four Matplotlib plots:
+BatteryStorage (50 kWh, 95% efficiency)
 
-   - Grid Load vs. Renewable Generation
-   - Renewable Generation vs. Battery SOC
-   - Battery SOC Over Time
-   - EV Energy Delivered
+EVCharger (7.4 kW, active 12:00–14:00)
 
-5. **Entry Point (`main.py`)**  
-   Orchestrates configuration loading, simulation execution, and plot generation.
+SmartMeter (tracks consumption)
 
-### Energy Model
+Simulation Logic:
 
-| Component      | Description            | Parameters                            |
-| -------------- | ---------------------- | ------------------------------------- |
-| SolarPanel     | Simulates solar output | 6 kW, output varies 80–120%           |
-| BatteryStorage | Stores/reserves energy | 50 kWh, 95% efficiency, max rate 6 kW |
-| EVCharger      | Models EV energy use   | 7.4 kW max rate, active 2 hours daily |
-| SmartMeter     | Tracks consumption     | Non-negative load profile             |
+Runs hourly updates for loads, generation, EV charging, and battery SOC.
 
-- **Load Profile**: Sinusoidal base with an evening peak (18–21h), scaled x3 with ±20% randomness.
+Uses sinusoidal base load profile with evening peak and ±20% randomness.
 
-## Installation
+Plots Generated:
 
-### Requirements
+Grid Load vs. Renewable Generation
 
-- Python 3.8+
-- `numpy`, `matplotlib`, `pyyaml`
+Renewable Generation vs. Battery SOC
 
-### Setup
+Battery SOC Over Time
 
-```bash
-pip install numpy matplotlib pyyaml
-```
+EV Energy Delivered
 
-### Run Simulation
 
-```bash
-python main.py
-```
+--
+Screenshots
+1 <img width="1366" height="768" alt="Screenshot from 2025-09-18 14-17-20" src="https://github.com/user-attachments/assets/d16f36d2-9800-42b4-9bf5-cee69a17d1d7" />
 
-## Output and Insights
+2  img width="1366" height="768" alt="Screenshot from 2025-09-18 14-18-31" src="https://github.com/user-attachments/assets/d67303a8-7fc4-46ea-8bbb-2853bdcf2d5f" />
 
-### Key Metrics
+---
+##Observations
+Mid-day solar peaks align with highest generation.
 
-- **Battery SOC**: Starts at 25 kWh, drops to 0 kWh by end of simulation.
-- **Solar Generation**: Peaks at 6 kW mid-day.
-- **Grid Load**: Increases during EV charging and evening peak.
-- **EV Charging**: Delivers 14.8 kWh over a 2-hour charging period.
+Battery under-utilized; higher solar input or grid backup needed.
 
-### Observations
+Evening loads exceed stored energy, stressing grid.
 
-- Mid-day solar peaks align with highest generation.
-- Battery under-utilized (20/50 kWh); higher solar input or grid backup needed.
-- Evening loads exceed stored energy, stressing grid.
 
-## Visual Output
+---
+##Future Improvements
+Integrate real-time IoT devices for live simulation.
 
-_The following plots are generated upon simulation completion:_
+Display plots directly inside Tkinter GUI.
 
-- Grid Load vs. Renewable Generation
-- Renewable Generation vs. Battery SOC
-- Battery SOC Over Time
-- EV Energy Delivered
+Add cloud logging and alerts for grid stress.
 
-> Plots are saved automatically to the working directory.
+Expand device models and load profiles for more realism.
 
-## Learnings and Recommendations
 
-- Load variability enhances realism, but demands flexible storage strategies.
-- Improving solar efficiency can reduce reliance on the grid.
-- Modular architecture simplifies integration of new devices or profiles.
-
-## Project Structure
-
-```
+--
+##Project Structure
+css
+Copy code
 iot-simulator-smart-grids/
 ├── devices.py
 ├── simulation.py
 ├── plotting.py
 ├── main.py
 ├── simulation_config.yaml
+├── smart_grid_gui.py
 └── README.md
-```
-
-## References
-
-- [Matplotlib Documentation](https://matplotlib.org/stable/)
-- [NumPy Documentation](https://numpy.org/doc/stable/)
-- [PyYAML Documentation](https://pyyaml.org/wiki/PyYAMLDocumentation)
