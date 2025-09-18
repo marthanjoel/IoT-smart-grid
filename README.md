@@ -1,107 +1,92 @@
-# Project Title: IoT Smart Grid Simulator
+Project Title: IoT Smart Grid Simulator
+Objective
 
-## Objective
-This project simulates an IoT-enabled smart grid system over a 24-hour period.  
-> Example: Models interactions between solar panels, battery storage, EV chargers, and smart meters to help test energy management strategies and visualize grid performance.
+This project simulates an IoT-enabled smart grid system over a 24-hour period. It models interactions between solar panels, battery storage, electric vehicle (EV) chargers, and smart meters to help test energy management strategies and visualize grid performance.
 
----
+Tools & Technologies
 
-## Tools & Technologies
-- **Programming Language:** Python 3.8+  
-- **Frameworks / GUI:** Tkinter (GUI wrapper), Matplotlib (plots)  
-- **Dependencies:** numpy, matplotlib, pyyaml  
-- **Simulator Modules:** `devices.py`, `simulation.py`, `plotting.py`, `main.py`  
+Programming Language: Python 3.8+
 
----
+Frameworks: PyYAML (for configuration), Matplotlib (for visualization)
 
-## Setup Instructions
+Simulator: Custom Python-based simulation
 
-### 1. Clone the Repository
-bash
-git clone https://github.com/username/IoT-Simulator-for-Smart-Grids.git
-cd IoT-Simulator-for-Smart-Grids
-2. Create Virtual Environment (optional)
-bash
-Copy code
+Dependencies: Listed in requirements.txt
+
+Setup Instructions
+1. Clone the Repository
+git clone https://github.com/marthanjoel/IoT-smart-grid.git
+cd IoT-smart-grid
+
+2. Create Virtual Environment
 python3 -m venv venv
-source venv/bin/activate
+source venv/bin/activate  # On Windows, use `venv\Scripts\activate`
+
 3. Install Dependencies
-bash
-Copy code
 pip install -r requirements.txt
-4. Run the Tkinter GUI
-bash
-Copy code
-python3 smart_grid_gui.py
-Click Run Simulation to execute the simulation.
 
-A popup will appear when it finishes.
-
-Plots are saved in the working directory.
+4. Run the Simulation
+python main.py
 
 Simulation Details
-Components Modeled:
 
-SolarPanel (6 kW)
+Duration: 24 hours
 
-BatteryStorage (50 kWh, 95% efficiency)
+Sensor Emulated: Sinusoidal load profile with evening peak (18–21h)
 
-EVCharger (7.4 kW, active 12:00–14:00)
+Actuators Emulated:
 
-SmartMeter (tracks consumption)
+Solar Panel: 6 kW capacity
 
-Simulation Logic:
+Battery Storage: 50 kWh capacity, 95% efficiency
 
-Runs hourly updates for loads, generation, EV charging, and battery SOC.
+EV Charger: 7.4 kW, active 12:00–14:00
 
-Uses sinusoidal base load profile with evening peak and ±20% randomness.
+Trigger Logic:
 
-Plots Generated:
+Solar generation varies between 80–120% of capacity
 
-Grid Load vs. Renewable Generation
+Battery discharges when load exceeds generation
 
-Renewable Generation vs. Battery SOC
+EV charging occurs during specified window
 
-Battery SOC Over Time
+Visualizations
 
-EV Energy Delivered
+Upon running the simulation, the following plots are generated:
+
+Grid Load vs. Renewable Generation: Shows the balance between grid demand and renewable energy supply.
+
+Renewable Generation vs. Battery State of Charge (SOC): Illustrates how solar generation impacts battery storage.
+
+Battery SOC Over Time: Tracks the battery's charge level throughout the day.
+
+EV Energy Delivered: Displays the total energy delivered to EVs during the charging period.
+---
+Screen shots
+1 <img width="1366" height="768" alt="Screenshot from 2025-09-18 14-23-33" src="https://github.com/user-attachments/assets/a566e513-6f64-47b0-a218-a98ae3e2ddc3" />
+
+2 <img width="1366" height="768" alt="Screenshot from 2025-09-18 14-25-11" src="https://github.com/user-attachments/assets/9cb65e32-5474-47bb-9d16-fe6fddd96f68" />
 
 
 --
-Screenshots
-1 <img width="1366" height="768" alt="Screenshot from 2025-09-18 14-17-20" src="https://github.com/user-attachments/assets/d16f36d2-9800-42b4-9bf5-cee69a17d1d7" />
-
-2  img width="1366" height="768" alt="Screenshot from 2025-09-18 14-18-31" src="https://github.com/user-attachments/assets/d67303a8-7fc4-46ea-8bbb-2853bdcf2d5f" />
-
----
 ##Observations
-Mid-day solar peaks align with highest generation.
 
-Battery under-utilized; higher solar input or grid backup needed.
+Solar Generation: Peaks at 6 kW around midday.
 
-Evening loads exceed stored energy, stressing grid.
+Battery Utilization: Starts at 25 kWh and depletes by the end of the simulation.
 
+Grid Load: Increases during EV charging and evening peak hours.
 
----
-##Future Improvements
-Integrate real-time IoT devices for live simulation.
-
-Display plots directly inside Tkinter GUI.
-
-Add cloud logging and alerts for grid stress.
-
-Expand device models and load profiles for more realism.
+EV Charging: Delivers a total of 14.8 kWh over the 2-hour charging period.
 
 
 --
-##Project Structure
-css
-Copy code
-iot-simulator-smart-grids/
-├── devices.py
-├── simulation.py
-├── plotting.py
-├── main.py
-├── simulation_config.yaml
-├── smart_grid_gui.py
-└── README.md
+##Future Improvements
+
+Integrate real-time data from actual IoT devices.
+
+Implement machine learning models for predictive energy management.
+
+Develop a user interface for interactive simulation control.
+
+Feel
